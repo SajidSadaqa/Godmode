@@ -28,3 +28,11 @@ runtime/
 auth.json
 sessions/
 preview-data/
+
+# Nightglass release and studio workspaces
+.nightglass/
+*.sculta
+*.jsonl.gz
+.claude.json
+playwright-report/
+test-results/

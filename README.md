@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="public/favicon.svg" alt="" width="46" height="46" align="absmiddle"> Nightglass</h1>
+<h1><img src="https://raw.githubusercontent.com/SajidSadaqa/Nightglass/v1.1.0/public/favicon.svg" alt="" width="52" height="52" align="absmiddle"> Nightglass</h1>
 
 **Watch Codex and Claude Code work in a city that runs on your computer.**
 
