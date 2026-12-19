@@ -1,0 +1,41 @@
+GODMODE   /   ASTRONOMY AND ART CREDITS
+
+Godmode is an independent local visualizer. Its worlds, project positions, scaled time, artificial light, signal paths and added effects are artistic interpretations. The archives are used for illustration. No endorsement or affiliation is implied. Nothing is streamed in the running app.
+
+Solar imagery
+NASA's Scientific Visualization Studio. The Sun from SDO, The See-Saw Filament, May 2015, SDO/AIA 304 angstrom. Visualization by Tom Bridgman. Source movie May2015SeeSawFilament_304A_2048p30.webm. The silent excerpt is downscaled, recolored and looped. The additional coronal arcs and surrounding particles are procedural.
+https://svs.gsfc.nasa.gov/4380/
+https://svs.gsfc.nasa.gov/vis/a000000/a004300/a004380/May2015SeeSawFilament_304A_2048p30.webm
+https://science.nasa.gov/svs/svs-faq/
+
+The added solar prominences, spicules and scattered light are rendered locally using moving filaments. The solar wind particles are animated separately in the browser.
+
+Planetary surfaces
+NASA Visualization Technology Applications and Development (VTAD) and NASA Science 3D resources. The supplied material images have been reprojected using their mesh UV coordinates and compressed for the browser. The lighting, atmospheres, ring shadow and motion are original to this project.
+https://science.nasa.gov/learn/heat/resource/earth-3d-model/
+https://science.nasa.gov/resource/jupiter-3d-model/
+https://science.nasa.gov/resource/saturn-3d-model/
+https://science.nasa.gov/resource/planet-mars-3d-model/
+https://science.nasa.gov/resource/neptune-3d-model/
+https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Earth_1_12756.glb
+https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/j/Jupiter_1_142984.glb
+https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/s/Saturn_1_120536.glb
+https://assets.science.nasa.gov/content/dam/science/psd/mars/resources/gltf_files/24881_Mars_1_6792.glb
+https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/Neptune_1_49528.glb
+
+Earth cloud coverage
+NASA Goddard Space Flight Center. Reto Stöckli, with enhancements by Robert Simmon. Blue Marble cloud mosaic, 2048 pixel evaluation copy, courtesy of the voltura-worlds repository. This is a texture credit only. No code from that repository is included.
+https://visibleearth.nasa.gov/images/57747/blue-marble-clouds/77558l
+https://github.com/voltura/voltura-worlds/blob/main/assets/orbit/ATTRIBUTION.md
+https://raw.githubusercontent.com/voltura/voltura-worlds/main/assets/orbit/earth-clouds.jpg
+
+Earth at night
+NASA Earth Observatory. Black Marble 2016, NASA Goddard Space Flight Center, Suomi NPP VIIRS data. Downsampled to 3072 pixels wide. The shader isolates light emissions from the darkened land.
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg
+
+Usage information
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Original art and tooling
+Godmode crew, office and architectural scenes were built using Sculta and Blender. The detailed spiral arms, star field and orbital effects are procedural. The wide and portrait city backgrounds are original generated artwork. The office, projected objects and monitor mount are rendered from Blender geometry. The train, viaduct and moving Earth are projected in the browser. Fonts, web dependencies and runtime licenses are listed separately.

@@ -1,0 +1,411 @@
+.crewButton {
+  height: 38px;
+  gap: 8px;
+  font-weight: 520;
+  margin-right: 14px;
+}
+.crewButton:hover,
+.crewButton.selected {
+  color: var(--gold);
+}
+.crew .sky {
+  background-image: url('/scenes/city.webp');
+  background-size: cover;
+  background-position: 50% 32%;
+  height: 80%;
+  filter: brightness(0.72) saturate(0.91);
+  transform: scale(1.02);
+}
+.deckShade,
+.atrium,
+.crewScene,
+.horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.deckShade {
+  background:
+    radial-gradient(ellipse at 48% 44%, #03162e27 0%, #02091a33 55%, #010613ac 98%),
+    linear-gradient(180deg, #000414b3, transparent 23%, #020b2377 42%, #08172c77 54%, #010713);
+}
+.atrium {
+  position: absolute;
+  inset: 0;
+  background: url('/scenes/atrium.webp') center/100% 100% no-repeat;
+  filter: brightness(0.855);
+  pointer-events: none;
+}
+.crew.rows .atrium {
+  height: 141%;
+  top: -41%;
+}
+.horizon {
+  background:
+    linear-gradient(0deg, #010412fa, transparent 23%, transparent 82%, #000612a8 96%),
+    radial-gradient(ellipse closest-side at 50% 47%, #010c1f00, #00031517);
+}
+.crew.rows .horizon {
+  background: linear-gradient(
+    0deg,
+    #010816ed,
+    transparent 28%,
+    #01061638 55%,
+    transparent 70%,
+    #000713bb
+  );
+}
+@media (max-aspect-ratio: 1/1) {
+  .atrium,
+  .crew.rows .atrium {
+    background-size: 165% 100%;
+  }
+}
+.crewControls {
+  position: absolute;
+  top: max(71px, 8.96vh);
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+  text-shadow: 0 2px 8px #020812;
+}
+.crewTitle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  line-height: 1.2;
+}
+.crewTitle strong {
+  font-size: clamp(17px, 1.34vw, 24px);
+  font-weight: 540;
+  letter-spacing: -0.035em;
+}
+.crewTitle small {
+  color: #d2e1f3;
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.crewFilters,
+.turnPage {
+  display: flex;
+  align-items: center;
+  color: #d6e0f2;
+  border: 1px solid #b7dcff31;
+  background: #030d1e9e;
+  backdrop-filter: blur(15px);
+  border-radius: 28px;
+  padding: 4px;
+}
+.crewFilters {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 3px;
+}
+.crewFilters button {
+  height: 30px;
+  border-radius: 24px;
+  padding: 0 14px;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.crewFilters button span {
+  font:
+    11px Plex,
+    monospace;
+  opacity: 0.71;
+}
+.crewFilters button[aria-pressed='true'] {
+  color: #ffdfac;
+  background: #edb96429;
+  box-shadow: inset 0 0 0 1px #ffc67548;
+}
+.crewFilters button:hover {
+  background: #ffffff19;
+}
+.turnPage {
+  font:
+    12px Plex,
+    monospace;
+  gap: 6px;
+}
+.turnPage button {
+  width: 29px;
+  height: 28px;
+}
+.selectRobot,
+.plate {
+  position: absolute;
+  transform: translateX(-50%);
+  border-radius: 15px;
+}
+.app .selectRobot:active,
+.app .plate:active {
+  transform: translateX(-50%);
+}
+.plate {
+  display: block;
+  height: 57px;
+  text-shadow:
+    0 2px 7px #000,
+    0 0 12px #000;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: center;
+  font-weight: 510;
+  transition: color 0.3s;
+}
+.plate b {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 1.09vw, 20px);
+  font-weight: 590;
+  letter-spacing: -0.024em;
+}
+.plate b span {
+  color: var(--tone);
+}
+.plate b small {
+  font-size: 13px;
+  font-weight: 440;
+  letter-spacing: 0;
+}
+.plate b svg:last-child {
+  opacity: 0.55;
+}
+.plate .indicator {
+  width: 6px;
+  height: 6px;
+}
+.plate em,
+.plate > span {
+  font-size: 12px;
+  font-weight: 450;
+  vertical-align: middle;
+  margin-top: 5px;
+  font-style: normal;
+  display: inline-block;
+}
+.plate em {
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plate > span {
+  font:
+    11px Plex,
+    monospace;
+  color: #a2b4cc;
+  margin-left: 9px;
+}
+.plate:hover,
+.selectRobot:hover + .plate {
+  color: #ffe0aa;
+}
+.plate.front b svg:last-child {
+  color: #ffcd78;
+  opacity: 1;
+}
+.noCrew {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  text-shadow: 0 2px 12px black;
+}
+.noCrew b {
+  font-size: 22px;
+}
+.hiddenHUD :is(.crewControls, .selectRobot, .plate, .noCrew) {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 1050px) {
+  .crewFilters button {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .crewButton {
+    margin-right: 10px;
+  }
+  .plate b small {
+    max-width: 41%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 840px) {
+  .crewButton span,
+  .crewFilters button span,
+  .plate b small {
+    display: none;
+  }
+  .crewButton {
+    width: 32px;
+    margin-right: 1px;
+  }
+  .crewFilters button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .plate b {
+    gap: 5px;
+  }
+}
+@media (max-width: 620px) {
+  .crewTitle,
+  .turnPage:not(:last-child) {
+    display: none;
+  }
+  .crewControls {
+    top: 70px;
+    left: 11px;
+    right: 11px;
+  }
+  .crewFilters:only-child,
+  .crewFilters {
+    position: static;
+    transform: none;
+    padding: 3px;
+  }
+  .crewFilters:last-child {
+    margin: auto;
+  }
+  .crewFilters button {
+    height: 26px;
+    font-size: 11px;
+    padding: 0 7px;
+  }
+  .turnPage {
+    gap: 0;
+    font-size: 10px;
+    padding: 2px;
+  }
+  .turnPage button {
+    width: 22px;
+  }
+  .plate {
+    height: 46px;
+  }
+  .plate b {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .plate em {
+    font-size: 11px;
+  }
+  .plate > span {
+    font-size: 10px;
+    margin-left: 4px;
+  }
+}
+@media (max-height: 539px) {
+  .crewControls {
+    top: 42px;
+    justify-content: flex-end;
+  }
+  .crewTitle,
+  .plate b small {
+    display: none;
+  }
+  .crewFilters,
+  .turnPage {
+    padding: 2px;
+  }
+  .crewFilters button,
+  .turnPage button {
+    height: 22px;
+    font-size: 11px;
+  }
+  .plate {
+    height: 36px;
+  }
+  .plate b {
+    font-size: 12px;
+  }
+  .plate em,
+  .plate > span {
+    font-size: 10px;
+    margin-top: 1px;
+  }
+}
+@media (max-width: 365px) {
+  .crewButton {
+    display: none;
+  }
+  .scales em {
+    font-size: 9px;
+  }
+  .crewControls {
+    left: 4px;
+    right: 4px;
+  }
+  .crewFilters button {
+    padding: 0 5px;
+  }
+}
+
+.floorTools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.viewSwitch {
+  height: 35px;
+  padding: 0 15px;
+  backdrop-filter: blur(17px);
+  border: 1px solid #fffa;
+  border-radius: 20px;
+  background: #020d1e66;
+  font-size: 13px;
+}
+.viewSwitch:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+@media (max-width: 1050px) {
+  .floorTools {
+    gap: 5px;
+  }
+  .viewSwitch {
+    height: 32px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 740px) {
+  .viewSwitch {
+    display: none;
+  }
+  .crewTitle {
+    display: none;
+  }
+  .crewControls {
+    justify-content: flex-end;
+  }
+  .crewFilters {
+    left: 0;
+    position: static;
+    transform: none;
+    margin-right: auto;
+  }
+}
+@media (max-height: 540px) {
+  .viewSwitch {
+    display: none;
+  }
+}

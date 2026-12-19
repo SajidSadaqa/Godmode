@@ -1,0 +1,74 @@
+.connections {
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+.connections code {
+  color: #b7e7ff;
+  font:
+    12px/1.56 Plex,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.connections h3 {
+  font-size: 16px;
+}
+.connections p {
+  margin: 7px 0 12px;
+}
+.sourceStatus,
+.connectionCommand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 13px;
+  background: #06121f;
+  border: 1px solid #7ec3ea36;
+  border-radius: 10px;
+}
+.sourceStatus {
+  margin: 4px 0 20px;
+  padding-block: 14px;
+  color: #98dfff;
+  background: linear-gradient(120deg, #143047, #102033);
+}
+.sourceStatus b {
+  font-weight: 540;
+  color: #f4faff;
+}
+.sourceStatus span {
+  display: block;
+  font-size: 12px;
+  color: #bdcde1;
+  margin-top: 4px;
+}
+.connectionCommand {
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px 6px 5px 13px;
+}
+.connectionCommand button {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: #7ec3ea12;
+  color: #a2dafa;
+}
+.connections small {
+  display: block;
+  color: var(--mint);
+  margin: 5px 0;
+}
+.connections p.connectionAlert {
+  border-left: 2px solid #e9ba69;
+  padding-left: 12px;
+  color: #e2ceb3;
+  font-size: 12px;
+  margin-top: 18px;
+}
+.connectionLink {
+  justify-content: space-between;
+  color: #d7eeff;
+  margin-top: 13px;
+}

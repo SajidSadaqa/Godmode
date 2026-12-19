@@ -1,0 +1,319 @@
+.corona {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tracking {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(var(--offset-x, 0), var(--offset-y, 0), 0);
+}
+.level2 .tracking:before {
+  content: '';
+  position: absolute;
+  width: calc(var(--ball, 35px) * 2);
+  height: calc(var(--ball, 35px) * 2);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.level2 .target:hover .tracking:before {
+  box-shadow:
+    0 0 0 1px #ffd2947d,
+    0 0 32px #f8af4426;
+}
+.level2 .pinpoint {
+  opacity: 0;
+}
+.level2 .target .leader {
+  width: calc(var(--offset) + 2px);
+  height: calc(var(--raise) + 1px);
+  opacity: 0.63;
+  mask-image: linear-gradient(to top, transparent 0%, transparent 49%, black 72%);
+}
+.level2 .target {
+  --raise: calc(var(--ball, 40px) * 1.12 + 10px);
+  --offset: clamp(38px, 4.2vw, 78px);
+  transition: opacity 0.38s ease;
+}
+.level2 .target .pinText {
+  font-size: clamp(14px, 1.17vw, 22px);
+}
+.level2 .target .pinText small {
+  color: #dae5f0;
+}
+.starTarget {
+  position: absolute;
+  left: 50%;
+  top: 49.3%;
+  width: calc(var(--star-r, 65px) * 2.14);
+  height: calc(var(--star-r, 65px) * 2.14);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: zoom-in;
+}
+.app button.starTarget:active,
+.app button.starTarget:hover {
+  transform: translate(-50%, -50%);
+}
+.starTarget span {
+  position: absolute;
+  top: 105%;
+  opacity: 0;
+  transition:
+    opacity 0.28s,
+    translate 0.35s ease;
+  translate: 0 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow:
+    0 2px 6px #000,
+    0 1px 17px black;
+}
+.starTarget:hover span,
+.starTarget:focus-visible span {
+  opacity: 1;
+  translate: 0 0;
+}
+.level2.solarClose .target {
+  pointer-events: none;
+  opacity: 0;
+}
+.level2.solarClose .starTarget {
+  cursor: zoom-out;
+}
+.solarNote {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: 100px;
+  display: grid;
+  gap: 7px;
+  text-shadow: 0 2px 7px #000;
+}
+.solarNote strong {
+  font-weight: 500;
+  letter-spacing: -0.026em;
+  font-size: clamp(19px, 1.68vw, 28px);
+}
+.solarNote small {
+  font-size: 12px;
+  color: #efe5d8;
+}
+.hiddenHUD .solarNote,
+.hiddenHUD .starTarget span {
+  display: none;
+}
+@media (max-aspect-ratio: 91/100) {
+  .starTarget {
+    top: 48.6%;
+  }
+  .level2 .target {
+    --offset: 31px;
+    --raise: calc(var(--ball, 26px) * 1.08 + 8px);
+  }
+  .level2 .target .pinText {
+    font-size: 13px;
+  }
+  .solarNote {
+    bottom: 142px;
+  }
+  .solarNote small {
+    font-size: 11px;
+  }
+  .solarNote strong {
+    font-size: 19px;
+  }
+}
+@media (max-height: 580px) {
+  .solarNote {
+    bottom: 76px;
+  }
+  .solarNote small {
+    font-size: 10px;
+  }
+  .solarNote strong {
+    font-size: 15px;
+  }
+}
+.planetWarning {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  display: none;
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+.unavailable .planetWarning {
+  display: block;
+}
+
+.level2.solarClose .frameShade {
+  background: linear-gradient(180deg, #01040add, transparent 17%, transparent 79%, #01050ed6 100%);
+}
+.level2.solarClose .starTarget span {
+  top: 99%;
+}
+.level2 .target .pinName {
+  max-width: 17vw;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.level2 .target.item1 .pinName {
+  max-width: 13vw;
+}
+@media (max-aspect-ratio: 118/100), (max-width: 839px) {
+  .level2 .target .pinName,
+  .level2 .target.item1 .pinName {
+    max-width: 31vw;
+    white-space: nowrap;
+  }
+}
+
+@media (max-aspect-ratio: 91/100) {
+  .level2.portrait .target.item3 {
+    --raise: calc(var(--ball, 25px) * 0.82 + 4px);
+  }
+  .level2.portrait .pager {
+    bottom: clamp(83px, 12.6vh, 115px);
+  }
+}
+
+.level2 {
+  isolation: isolate;
+}
+.solarMedia {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 49.3%;
+  width: calc(var(--star-r, 0px) * 2.790698);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  background: url('/scenes/solar.webp') center center/100% 100% no-repeat;
+}
+.portrait .solarMedia {
+  top: 48.6%;
+}
+.solarMedia video {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+}
+.solarMedia.playing,
+.solarMedia.fallback {
+  background-image: none;
+}
+.solarMedia.playing video {
+  opacity: 1;
+}
+.solarMedia.fallback {
+  background-image: url('/scenes/solar-motion.webp');
+}
+.solarMedia {
+  -webkit-mask-image: radial-gradient(closest-side, #000 76%, #000e 84%, #0006 92%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 76%, #000e 84%, #0006 92%, transparent 100%);
+}
+.solarMedia.fallback {
+  filter: contrast(1.12);
+}
+
+@media (min-width: 841px) {
+  .level3 .scope b,
+  .level4 .scope b {
+    display: block;
+    max-width: 27vw;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+@media (max-width: 520px) {
+  .level2.portrait .pin.target .pinText,
+  .level1.portrait .pin.galaxyPin .pinText {
+    left: 50%;
+    right: auto;
+    translate: -50%;
+    align-items: center;
+    text-align: center;
+  }
+  .level2.portrait .pin.target .leader,
+  .level1.portrait .pin.galaxyPin .leader {
+    width: 1px;
+    background: linear-gradient(#ffffffbf, #ffffff44);
+  }
+  .level2.portrait .pin.target {
+    --raise: calc(var(--ball, 24px) + 11px);
+  }
+  .level2.portrait .pin.item3 {
+    --raise: calc(var(--ball, 23px) + 9px);
+  }
+  .level2.portrait .pin.target .pinName {
+    max-width: 37vw;
+  }
+  .level1.portrait .pin.galaxyPin small {
+    font-size: 10px;
+  }
+  .level2.portrait .pager {
+    bottom: clamp(60px, 12vh, 110px);
+  }
+}
+@media (max-height: 659px) and (max-width: 600px) {
+  .level0.portrait .pin.sourcePin {
+    --raise: 10px;
+  }
+  .level0.portrait .pin.sourcePin .pinText {
+    padding: 4px 1px;
+    font-size: 13px;
+  }
+  .world .scope {
+    top: 56px;
+    gap: 7px;
+  }
+  .world .scope small {
+    font-size: 10px;
+    margin-top: 1px;
+  }
+  .world .scope b {
+    font-size: 14px;
+  }
+  .world .scopeBack {
+    width: 30px;
+    height: 30px;
+  }
+  .world .target .pinText {
+    padding: 3px 2px;
+    gap: 2px;
+  }
+  .world .target .pinText small {
+    font-size: 10px;
+  }
+  .level3.portrait .pin.target {
+    --raise: 35px;
+  }
+  .level3.portrait .pager {
+    bottom: 12vh;
+  }
+  .level4.portrait .pin.target .pinName {
+    font-size: 12px;
+  }
+  .level4.portrait .pin.target {
+    --offset: 10px;
+    --raise: 19px;
+  }
+  .level4.portrait .pin.target .leader {
+    width: 12px;
+  }
+}

@@ -1,0 +1,414 @@
+.level0 .sky {
+  background-image: url('/scenes/skyport.webp');
+}
+.level0.portrait .sky {
+  background-image: url('/scenes/skyport-tall.webp');
+}
+.level0 .gl {
+  pointer-events: none;
+}
+.app button.earthTarget,
+.app button.earthTarget:active {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  transform: none;
+  outline: none;
+  user-select: none;
+  z-index: 1;
+  background: transparent;
+}
+.app button.earthTarget.grabbing {
+  cursor: grabbing;
+}
+.earthTarget .grip {
+  position: absolute;
+  top: 34%;
+  left: 29%;
+  padding: 4px 9px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid #9fd8ff58;
+  border-radius: 16px;
+  background: #001121a6;
+  color: #e4f6ff;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.85;
+  transition:
+    background 0.25s,
+    opacity 0.2s;
+}
+.earthTarget .grip svg {
+  transform: rotate(var(--turn, 0deg));
+}
+.earthTarget:hover .grip,
+.earthTarget:focus-visible .grip {
+  opacity: 1;
+  background: #003b54ed;
+  box-shadow: 0 0 11px 1px #40beff8a;
+}
+.earthTarget.grabbing .grip,
+.hiddenHUD .earthTarget .grip {
+  opacity: 0;
+}
+.level0 .towerTarget {
+  z-index: 1;
+}
+.level0 .route {
+  z-index: 1;
+  pointer-events: none;
+}
+.skyDesk {
+  position: absolute;
+  left: 65.56%;
+  top: 57.25%;
+  width: 26.8%;
+  height: 26.8%;
+  pointer-events: none;
+}
+.skyDesk .panorama {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  transform: none;
+  mask-image: none;
+  overflow: visible;
+  filter: brightness(0.957) sepia(0.17) saturate(1.14) contrast(0.99);
+  z-index: 2;
+}
+.deskBounce {
+  position: absolute;
+  inset: 92% 6% -13% -4%;
+  background: radial-gradient(ellipse, #190a01ec, #220e02a8 40%, transparent 71%);
+}
+.facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.facade .inGlass {
+  mix-blend-mode: screen;
+  opacity: 0.078;
+}
+.skyDesk .panorama img {
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  mask-image:
+    linear-gradient(to right, transparent 9%, black 16%, black 69%, transparent 81%),
+    linear-gradient(black 90%, transparent 100%);
+  mask-composite: intersect;
+}
+.skyDesk .screenPool {
+  opacity: 0.48;
+}
+.skyDesk .reflection {
+  display: none;
+}
+.skyDesk .panorama .puppet {
+  filter: saturate(1.14) sepia(0.14) brightness(0.982);
+}
+.skyDesk .panorama .calibrated {
+  filter: saturate(1.23) brightness(1.1);
+}
+.skyDesk .panorama .steam {
+  opacity: 0.22;
+}
+.skyDesk .enterDesk {
+  position: absolute;
+  z-index: 4;
+  left: 15%;
+  top: 12%;
+  width: 72%;
+  height: 70%;
+  border-radius: 30%;
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+.skyDesk .skyProjector {
+  --device: clamp(27px, 2.33vw, 54px);
+  --width: clamp(198px, 14.35vw, 291px);
+  --height: clamp(71px, 4.86vw, 102px);
+  --beamH: clamp(22px, 3.72vh, 52px);
+  --mount-x: 50.7%;
+  --mount-y: 33.7%;
+}
+.skyProjector .intent b {
+  font-size: clamp(13px, 0.95vw, 17px);
+}
+.skyProjector .thoughtCap {
+  font-size: 9.5px;
+  letter-spacing: 0.58px;
+}
+.skyProjector .thoughtCap time {
+  display: none;
+}
+.skyProjector .thoughtSub {
+  font-size: 11px;
+}
+.skyProjector .projection {
+  gap: 3%;
+  left: 5%;
+  width: 85%;
+}
+.skyProjector .shared {
+  left: auto;
+  right: calc(-0.49 * var(--width));
+}
+.skyProjector .sharedText span {
+  line-height: 1.4;
+}
+.follow {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 16.25vh;
+  width: clamp(255px, 21vw, 365px);
+  z-index: 4;
+  color: #edf6ff;
+  text-shadow: 0 1px 4px #000;
+  isolation: isolate;
+}
+.follow:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -59px -72px -57px -95px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 57%, #010511eb, #000817b0 46%, transparent 75%);
+  pointer-events: none;
+}
+.watchLine,
+.watchName,
+.watchEvent,
+.followSteps,
+.followSteps button,
+.followTag {
+  display: flex;
+  align-items: center;
+}
+.watchLine,
+.watchEvent {
+  justify-content: space-between;
+}
+.followTag {
+  font:
+    11px Plex,
+    monospace;
+  letter-spacing: 1px;
+  color: #92f2cd;
+  text-transform: uppercase;
+  gap: 7px;
+  min-height: 26px;
+}
+.locked .followTag {
+  color: #ffd597;
+}
+.followSteps {
+  gap: 4px;
+}
+.followSteps button {
+  border-radius: 50%;
+  border: 1px solid #eee6;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background: #0004;
+}
+.followSteps button:hover {
+  border-color: #fff;
+  background: #ffffff26;
+}
+.watchDesk {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 5px 0 0;
+}
+.watchName {
+  font-size: clamp(15px, 1.25vw, 22px);
+  font-weight: 520;
+  letter-spacing: -0.32px;
+  gap: 8px;
+}
+.watchName strong {
+  font-weight: 580;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.watchName span {
+  font-size: 0.825em;
+  color: #b9e5ff;
+  letter-spacing: -0.16px;
+  flex: none;
+}
+.watchName svg {
+  margin-left: auto;
+  flex: none;
+}
+.watchEvent {
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 470;
+  line-height: 1.4;
+}
+.watchEvent span {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.watchEvent time {
+  font:
+    11px Plex,
+    monospace;
+  flex: none;
+  color: #cadaeb;
+}
+.follow button:hover {
+  color: #ffdf9c;
+}
+.hiddenHUD .follow,
+.scrubbing .follow {
+  visibility: hidden;
+  pointer-events: none;
+}
+.level0.portrait .skyDesk {
+  left: 37.68%;
+  width: 44.4%;
+  height: 14.26%;
+  top: 73.05%;
+}
+.level0.portrait .earthTarget .grip {
+  left: 14%;
+  top: 41%;
+}
+.level0.portrait .skyProjector {
+  --width: clamp(159px, 40vw, 245px);
+  --height: clamp(58px, 15vw, 86px);
+  --beamH: clamp(16px, 3vh, 45px);
+  --device: clamp(19px, 5vw, 34px);
+}
+.level0.portrait .skyProjector .shared {
+  right: calc(-0.372 * 100vw);
+  max-width: 82vw;
+}
+@media (max-aspect-ratio: 10/11) {
+  .follow {
+    bottom: auto;
+    top: 9.8vh;
+    left: auto;
+    right: var(--gutter);
+    width: 239px;
+  }
+  .watchName {
+    font-size: 14px;
+  }
+  .watchEvent {
+    font-size: 12px;
+  }
+  .watchLine {
+    min-height: 23px;
+  }
+  .followTag {
+    font-size: 10px;
+  }
+}
+@media (max-width: 618px) and (max-aspect-ratio: 10/11) {
+  .follow {
+    top: 51.3%;
+    left: var(--gutter);
+    right: auto;
+    width: min(243px, 66vw);
+  }
+  .watchEvent {
+    display: none;
+  }
+  .follow:before {
+    inset: -29px -58px -24px -65px;
+  }
+  .skyProjector .thoughtSub {
+    display: none;
+  }
+  .skyProjector .thoughtCap {
+    font-size: 8px;
+  }
+  .skyProjector .intent b {
+    font-size: 11.5px;
+  }
+  .skyProjector .shared {
+    margin-right: 4vw;
+  }
+  .earthTarget .grip {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 91/100) {
+  .follow {
+    bottom: 18%;
+    width: 218px;
+  }
+  .watchName,
+  .watchName span {
+    font-size: 12px;
+  }
+  .watchEvent {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .watchLine,
+  .watchDesk {
+    min-height: 23px;
+  }
+  .followTag {
+    font-size: 9px;
+  }
+  .skyDesk .skyProjector {
+    --width: 170px;
+    --height: 62px;
+    --beamH: 21px;
+    --device: 23px;
+  }
+  .skyProjector .intent b {
+    font-size: 12px;
+  }
+  .skyProjector .thoughtSub {
+    display: none;
+  }
+  .skyProjector .thoughtCap {
+    font-size: 9px;
+  }
+  .skyProjector .shared {
+    bottom: auto;
+    top: -120px;
+    right: 82px;
+  }
+  .earthTarget .grip {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+}
+
+.level0 .frameShade {
+  background: linear-gradient(
+    180deg,
+    #0104099e,
+    transparent 14%,
+    transparent 74%,
+    #01071228 89%,
+    #01050ee3 100%
+  );
+}

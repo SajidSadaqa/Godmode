@@ -1,0 +1,30 @@
+# Local tooling, dependencies and generated output
+node_modules/
+dist/
+coverage/
+.vite/
+*.log
+*.tmp
+*.tsbuildinfo
+*.zip
+*.blend*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Machine-specific launchers, session data and credentials
+.env
+.env.*
+.npmrc
+.runtime/
+runtime/
+.codex/
+.claude/
+*.jsonl
+*.sqlite*
+*.pem
+*.key
+auth.json
+sessions/
+preview-data/
