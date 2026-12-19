@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="All 20 release tests passed" width="104" height="26" viewBox="0 0 104 26">
+  <title>All 20 release tests passed</title>
+  <rect x=".5" y=".5" width="103" height="25" rx="6" fill="#0e1b2c" stroke="#344860"/>
+  <path d="M3 8.1 6.5 11.4 13 4.7" transform="translate(9 5)" stroke="#81efbe" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="63" y="17.2" fill="#81efbe" text-anchor="middle" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif">20/20 tests</text>
+</svg>

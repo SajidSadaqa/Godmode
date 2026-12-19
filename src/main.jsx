@@ -28,7 +28,8 @@ import './space/astronomy.css'
 
 const read = (k, def) => {
   try {
-    return localStorage.getItem('godmode.' + k) || def
+    // Keep the previous version's graphics and motion settings on this device.
+    return localStorage.getItem('nightglass.' + k) || localStorage.getItem('godmode.' + k) || def
   } catch {
     return def
   }
@@ -40,34 +41,13 @@ function setting(name, def) {
     (x) => {
       update(x)
       try {
-        localStorage.setItem('godmode.' + name, x)
+        localStorage.setItem('nightglass.' + name, x)
       } catch {}
     },
   ]
 }
 function Mark() {
-  return (
-    <svg
-      className="mark"
-      viewBox="0 0 50 50"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.26"
-      aria-hidden="true"
-    >
-      {[0, 60, 120].map((a) => (
-        <ellipse
-          key={a}
-          cx="25"
-          cy="25"
-          rx="23.2"
-          ry="8.1"
-          transform={'rotate(' + (a - 16) + ' 25 25)'}
-        />
-      ))}
-      <circle cx="25" cy="25" r="2.35" fill="#ffe4ad" stroke="none" />
-    </svg>
-  )
+  return <img className="mark" src="/favicon.svg?v=11" width="40" height="40" alt="" />
 }
 function ico(label, act, svg, selected = false, extra = '') {
   return (
@@ -395,10 +375,10 @@ function App() {
           className="brand"
           onClick={home}
           title="Overview · follow most recent"
-          aria-label="Godmode overview"
+          aria-label="Nightglass overview"
         >
           <Mark />
-          GODMODE
+          NIGHTGLASS
         </button>
         <div className="tools">
           <button

@@ -8,7 +8,7 @@ import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 import { createReader } from './reader.mjs'
 const host = '127.0.0.1'
-const port = Number(process.env.GODMODE_PORT || 47832)
+const port = Number(process.env.NIGHTGLASS_PORT || process.env.GODMODE_PORT || 47832)
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid local port')
 const address = host + ':' + port
 const origin = 'http://' + address
@@ -78,7 +78,11 @@ const server = createServer(async (req, res) => {
   if (h.host !== address || (h.origin !== undefined && h.origin !== origin)) return fail(403)
   const path = req.url.split('?')[0]
   const api = path.startsWith('/api/')
-  if (api && (h['x-godmode'] !== '1' || (h['sec-fetch-site'] && h['sec-fetch-site'] !== 'same-origin')))
+  if (
+    api &&
+    ((h['x-nightglass'] !== '1' && h['x-godmode'] !== '1') ||
+      (h['sec-fetch-site'] && h['sec-fetch-site'] !== 'same-origin'))
+  )
     return fail(403)
   if (req.method === 'POST' && path === '/api/stop') {
     res.end('stopped', stop)
@@ -86,12 +90,12 @@ const server = createServer(async (req, res) => {
   }
   if (req.method !== 'GET') return fail(405)
   try {
-    if (path === '/health') return res.end('godmode-ok')
+    if (path === '/health') return res.end('nightglass-ok')
     if (path === '/api/state') {
       const s = payload()
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
       res.setHeader('ETag', s.tag)
-      res.setHeader('X-Godmode-Time', Date.now())
+      res.setHeader('X-Nightglass-Time', Date.now())
       res.setHeader('Vary', 'Accept-Encoding')
       if (h['if-none-match'] === s.tag) return fail(304)
       if (s.body.length > 8192 && /(?:^|,)\s*gzip\s*(?:$|,)/i.test(h['accept-encoding'])) {
@@ -116,7 +120,8 @@ const server = createServer(async (req, res) => {
     }
     const file = path === '/' ? '/index.html' : path
     const asset = /^\/(assets|scenes)\/[a-zA-Z0-9_-][\w.-]*$/.test(file)
-    if (!asset && !['/index.html', '/favicon.svg'].includes(file)) return fail(404)
+    if (!asset && !['/index.html', '/favicon.svg', '/apple-touch-icon.png'].includes(file))
+      return fail(404)
     const type = types[extname(file)]
     if (!type) return fail(404)
     const bytes = await readFile(join(dist, file))
@@ -162,32 +167,32 @@ function openBrowser() {
 async function running() {
   try {
     const res = await fetch(origin + '/health', { redirect: 'error', signal: AbortSignal.timeout(2000) })
-    return res.ok && (await res.text()) === 'godmode-ok'
+    return res.ok && (await res.text()) === 'nightglass-ok'
   } catch {
     return false
   }
 }
 server.on('error', async (err) => {
   if (open && err.code === 'EADDRINUSE' && (await running())) return openBrowser()
-  console.error('Unable to start Godmode on', origin, err.code)
+  console.error('Unable to start Nightglass on', origin, err.code)
   process.exitCode = 1
 })
 if (process.argv.includes('--stop')) {
   if (await running())
     await fetch(origin + '/api/stop', {
       method: 'POST',
-      headers: { 'X-Godmode': '1' },
+      headers: { 'X-Nightglass': '1' },
       redirect: 'error',
       signal: AbortSignal.timeout(2000),
     })
 } else if (!existsSync(join(dist, 'index.html'))) {
-  console.error('Missing Godmode browser build. Run npm run build in the project folder.')
+  console.error('Missing Nightglass browser build. Run npm run build in the project folder.')
   process.exitCode = 1
 } else {
   server.listen(port, host, () => {
     reader = createReader()
-    console.log('Godmode is running at ' + origin + '/')
-    console.log('Use Settings → Stop server in Godmode to quit, or press Ctrl+C here.')
+    console.log('Nightglass is running at ' + origin + '/')
+    console.log('Use Settings → Stop server in Nightglass to quit, or press Ctrl+C here.')
     if (open) openBrowser()
   })
 }

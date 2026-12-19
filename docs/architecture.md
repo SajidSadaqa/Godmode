@@ -1,6 +1,6 @@
 # Architecture and verification
 
-[Godmode](../README.md) · [Connection guide](connections.md) · [Privacy and security](SECURITY.md)
+[Nightglass](../README.md) · [Connection guide](connections.md) · [Privacy and security](SECURITY.md)
 
 ## From an event to a gesture
 
@@ -57,6 +57,18 @@ Use Node.js 24. From the repository root, run `npm ci`, `npm run build` and `npm
 | [Skyrail](../tests/skyrail.test.mjs) | Full crossings, direction and continuity across camera changes |
 
 For an isolated manual check, set both provider variables to separate, empty scratch folders and choose an unused port before running `npm run serve`. A fresh observer should show **Connect your agents**. Use artificial input for recordings. Do not publish a trace captured from your own accounts.
+
+### Version 1.1.0 checks
+
+The test badge records the results for this release. Run the commands above to check your own build.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Node.js 24.24.0 | 20 of 20 passed | Five test suites covering the reader, server, motion, orbits and rail routes |
+| Windows x64 download | Passed | Extracted the release, loaded 13 synthetic sessions across both clients, verified every served asset and stopped the server |
+| Chromium and WebKit on Windows | Passed | Connections with empty and populated folders, desktop and phone layouts, editing, replay and command results |
+| macOS package | Inspected | Verified the Intel and Apple silicon runtimes, executable flags and shell syntax. Native launch on Mac hardware remains untested. |
+| Studio | Passed | Reopened all nine Blender scenes and checked their cameras and dependencies. Verified that three Sculta projects are present. |
 
 ### Release checks
 

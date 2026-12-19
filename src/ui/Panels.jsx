@@ -464,7 +464,7 @@ function Settings({ data, open, quality, qualityTo, mode, motion, motionTo, soun
               ? 'Retry stop'
               : 'Stop local server'}
       </button>
-      {confirm === 'done' && <p>Close this tab. Open Godmode again to reconnect.</p>}
+      {confirm === 'done' && <p>Close this tab. Open Nightglass again to reconnect.</p>}
     </div>
   )
 }

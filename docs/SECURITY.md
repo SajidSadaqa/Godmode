@@ -1,16 +1,16 @@
 # Privacy and security
 
-[Godmode](../README.md) · [Connection guide](connections.md) · [Architecture](architecture.md)
+[Nightglass](../README.md) · [Connection guide](connections.md) · [Architecture](architecture.md)
 
 ## Where to run it
 
-Godmode is a personal viewer for a trusted machine. Run it under the same unprivileged account as your coding clients. Only observe sessions that you are authorized to read. On a shared computer, anyone with local access to the listening port may be able to view the same data.
+Nightglass is a personal viewer for a trusted machine. Run it under the same unprivileged account as your coding clients. Only observe sessions that you are authorized to read. On a shared computer, anyone with local access to the listening port may be able to view the same data.
 
 The HTTP listener binds to `127.0.0.1`, normally port `47832`. It checks the exact host, rejects a conflicting origin and requires a custom header for API calls. These checks limit browser cross-site requests. The local API has no user authentication or role separation. A local process can send its own requests.
 
 - Keep the listener on loopback. Do not put it behind a public reverse proxy or publish the port from a container.
 - A forwarded port extends access to the other end of the connection. Use only trusted machines and approved [SSH forwarding](connections.md#view-the-same-running-observer). Disconnect when done.
-- There are no model credentials to enter into Godmode. Keep your provider accounts and tokens in the official clients.
+- There are no model credentials to enter into Nightglass. Keep your provider accounts and tokens in the official clients.
 - To turn off access, choose **Settings → Stop local server → Confirm stop**, or stop the foreground process. Close open tabs as well if they still display a session.
 
 ## What crosses the local connection
@@ -28,7 +28,7 @@ Known setup blocks, reasoning entries, raw tool output and several common secret
 
 ## Retention and limits
 
-Godmode holds its working state in memory and does not write back to the original session files. Your clients control how long those files remain on disk. Opening older turns within an indexed conversation can show text from before the activity window. Closing the service does not remove your clients’ logs or clear an already open page.
+Nightglass holds its working state in memory and does not write back to the original session files. Your clients control how long those files remain on disk. Opening older turns within an indexed conversation can show text from before the activity window. Closing the service does not remove your clients’ logs or clear an already open page.
 
 The viewer serves its own scripts, fonts, maps and media. It includes no analytics or hosted synchronization. Your coding clients, web browser, package manager, operating system and any remote access tools operate under their own network policies.
 

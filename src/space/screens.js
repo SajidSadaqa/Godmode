@@ -137,7 +137,7 @@ export function instrument(c, s, second = false, flipped = false) {
       label(brief, 811, y, 27, tone, 221, 490, true, 'right')
     }
   } else {
-    label('GODMODE', 32, 66, 36, tone, 550, 500, true)
+    label('NIGHTGLASS', 32, 66, 36, tone, 550, 500, true)
     label('Waiting for activity', 32, 215, 51, '#fff')
   }
   finish()

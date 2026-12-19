@@ -37,12 +37,12 @@ function Devices() {
     <>
       <h3>On another computer</h3>
       <p>
-        Run Godmode on the Windows PC or Mac where you use your agents. Each installation follows the
+        Run Nightglass on the Windows PC or Mac where you use your agents. Each installation follows the
         local user’s files. Signing in on two computers leaves their histories separate.
       </p>
       <h3>View this computer remotely</h3>
       <p>
-        Use a trusted device with existing SSH access to this computer. Leave Godmode running here. On
+        Use a trusted device with existing SSH access to this computer. Leave Nightglass running here. On
         the viewing device, free port {port} and replace <code>user@host</code> with your SSH
         destination.
       </p>
@@ -100,8 +100,8 @@ function Client({ source, data, open }) {
       </p>
       <h3>3. Check the session folder</h3>
       <p>
-        Under your home folder, Godmode looks for <code>{config.folder}</code>. Using a custom profile?
-        Start Godmode with the same <code>{config.variable}</code> as {label}. Only the last 24 hours
+        Under your home folder, Nightglass looks for <code>{config.folder}</code>. Using a custom profile?
+        Start Nightglass with the same <code>{config.variable}</code> as {label}. Only the last 24 hours
         appear.
       </p>
       {!!sessions.length && (
@@ -110,7 +110,7 @@ function Client({ source, data, open }) {
         </button>
       )}
       <p className="connectionAlert">
-        Your client handles sign-in. Godmode never needs your password, API key or login code.
+        Your client handles sign-in. Nightglass never needs your password, API key or login code.
       </p>
     </>
   )

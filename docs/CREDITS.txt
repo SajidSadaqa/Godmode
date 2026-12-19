@@ -1,6 +1,6 @@
-GODMODE   /   ASTRONOMY AND ART CREDITS
+NIGHTGLASS   /   ASTRONOMY AND ART CREDITS
 
-Godmode is an independent local visualizer. Its worlds, project positions, scaled time, artificial light, signal paths and added effects are artistic interpretations. The archives are used for illustration. No endorsement or affiliation is implied. Nothing is streamed in the running app.
+Nightglass is an independent local visualizer. Its worlds, project positions, scaled time, artificial light, signal paths and added effects are artistic interpretations. The archives are used for illustration. No endorsement or affiliation is implied. Nothing is streamed in the running app.
 
 Solar imagery
 NASA's Scientific Visualization Studio. The Sun from SDO, The See-Saw Filament, May 2015, SDO/AIA 304 angstrom. Visualization by Tom Bridgman. Source movie May2015SeeSawFilament_304A_2048p30.webm. The silent excerpt is downscaled, recolored and looped. The additional coronal arcs and surrounding particles are procedural.
@@ -38,4 +38,4 @@ Usage information
 https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 Original art and tooling
-Godmode crew, office and architectural scenes were built using Sculta and Blender. The detailed spiral arms, star field and orbital effects are procedural. The wide and portrait city backgrounds are original generated artwork. The office, projected objects and monitor mount are rendered from Blender geometry. The train, viaduct and moving Earth are projected in the browser. Fonts, web dependencies and runtime licenses are listed separately.
+Nightglass crew, office and architectural scenes were built using Sculta and Blender. The detailed spiral arms, star field and orbital effects are procedural. The wide and portrait city backgrounds are original generated artwork. The office, projected objects and monitor mount are rendered from Blender geometry. The train, viaduct and moving Earth are projected in the browser. Fonts, web dependencies and runtime licenses are listed separately.

@@ -269,7 +269,7 @@ footer > * {
 .brand {
   gap: 13px;
   font-size: clamp(15px, 1.19vw, 23px);
-  letter-spacing: 0.34em;
+  letter-spacing: 0.23em;
   font-weight: 570;
   line-height: 1;
 }
@@ -1289,7 +1289,7 @@ time,
   .brand {
     gap: 7px;
     font-size: 14px;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.17em;
   }
   .tools .desktop,
   .sessionsButton span {
@@ -1440,7 +1440,7 @@ time,
   }
   .brand {
     font-size: 12px;
-    letter-spacing: 0.214em;
+    letter-spacing: 0.1em;
   }
   .mark {
     width: 29px;
@@ -1962,5 +1962,16 @@ time,
   .items {
     overflow: visible;
     flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 365px) {
+  .brand {
+    font-size: 11px;
+    gap: 5px;
+    letter-spacing: 0.075em;
+  }
+  .mark {
+    width: 25px;
   }
 }

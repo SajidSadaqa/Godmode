@@ -105,7 +105,7 @@ export function getEvents(rows) {
     .sort((a, b) => b.t - a.t || b.i - a.i)
 }
 const empty = { ready: false, offline: false, sessions: [], sources: {}, now: Date.now() }
-export const apiHeaders = { 'X-Godmode': '1' }
+export const apiHeaders = { 'X-Nightglass': '1' }
 export function useFeed() {
   const [data, update] = useState(empty)
   useEffect(() => {
@@ -124,7 +124,7 @@ export function useFeed() {
           headers: { ...apiHeaders, ...(tag ? { 'If-None-Match': tag } : {}) },
           cache: 'no-store',
         })
-        const now = Number(res.headers.get('X-Godmode-Time')) || Date.now()
+        const now = Number(res.headers.get('X-Nightglass-Time')) || Date.now()
         if (res.status === 304) update((p) => ({ ...p, offline: false, now }))
         else {
           if (!res.ok) throw Error()

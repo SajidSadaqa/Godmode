@@ -19,7 +19,7 @@ test(
     await once(probe, 'listening')
     const port = probe.address().port
     await new Promise((resolve) => probe.close(resolve))
-    const root = await mkdtemp(join(tmpdir(), 'godmode-loopback-'))
+    const root = await mkdtemp(join(tmpdir(), 'nightglass-loopback-'))
     const cx = join(root, 'cx'),
       cc = join(root, 'cc')
     await mkdir(join(cx, 'sessions'), { recursive: true })
@@ -42,7 +42,7 @@ test(
       input.map((x) => JSON.stringify(x)).join('\n') + '\n'
     )
     const child = spawn(process.execPath, [join(import.meta.dirname, '..', 'server', 'server.mjs')], {
-      env: { ...process.env, GODMODE_PORT: String(port), CODEX_HOME: cx, CLAUDE_CONFIG_DIR: cc },
+      env: { ...process.env, NIGHTGLASS_PORT: String(port), CODEX_HOME: cx, CLAUDE_CONFIG_DIR: cc },
       windowsHide: true,
       stdio: 'pipe',
     })
@@ -58,7 +58,7 @@ test(
       once(child.stdout, 'data'),
       done.then(() => assert.fail('Test server did not start. Build the browser first.')),
     ])
-    const h = { 'X-Godmode': '1' }
+    const h = { 'X-Nightglass': '1' }
     const get = (path, headers = h, method = 'GET') =>
       new Promise((resolve, reject) => {
         const req = request({ hostname: host, port, path, headers, method, timeout: 12000 }, (res) => {
@@ -98,6 +98,8 @@ test(
       assert.equal((await get(movie, { Range: 'bytes=-128' })).headers['content-length'], '128')
       assert.equal((await get(movie, { Range: 'bytes=9988888888-' })).code, 416)
     }
+    assert.equal((await get('/favicon.svg?v=11')).code, 200)
+    assert.equal((await get('/apple-touch-icon.png')).code, 200)
     assert.equal((await get('/api/state', {})).code, 403)
     assert.equal((await get('/api/state', { ...h, Origin: 'https://example.org' })).code, 403)
     assert.equal((await get('/api/state', { ...h, 'Sec-Fetch-Site': 'cross-site' })).code, 403)

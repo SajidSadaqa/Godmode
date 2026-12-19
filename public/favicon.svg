@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#071120"/><g stroke="#fff" stroke-width="1.35" transform="rotate(-18 24 24)"><ellipse cx="24" cy="24" rx="20" ry="7.5"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(120 24 24)"/></g><circle cx="24" cy="24" r="3" fill="#ffd08d"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="pane" x2="0" y2="1">
+      <stop stop-color="#0b1e48"/>
+      <stop offset="1" stop-color="#17649a"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff8de"/>
+      <stop offset=".52" stop-color="#ffd080"/>
+      <stop offset="1" stop-color="#ed8f36"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#050d20"/>
+  <path d="M11 54V30a21 21 0 0 1 42 0v24Z" fill="url(#pane)"/>
+  <path fill="#fff8db" d="m26 14 2.7 7.4L36 24l-7.3 2.6L26 34l-2.7-7.4L16 24l7.3-2.6Z"/>
+  <path fill="#9be9ff" d="M14 53V39l8-3v17zm11 0V42l8-3v14zm11 0V31l9-5v27zm11 0V40h5v13z"/>
+  <path fill="#050d20" d="M14 47h5v-7l5 2v4h6v-4h5v7h5V32l6-3v15h5v10H14z"/>
+  <path fill="#ffe3a6" d="M20 44h3v4h-3zm21-8h3v4h-3zm0 7h3v4h-3z"/>
+  <path d="M11 54V30a21 21 0 0 1 42 0v24Z" fill="none" stroke="url(#rim)" stroke-width="5" stroke-linejoin="round"/>
+</svg>

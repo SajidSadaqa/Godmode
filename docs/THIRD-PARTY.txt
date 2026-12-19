@@ -1,4 +1,4 @@
-Godmode uses the following third-party packages. The bundled Node.js runtime has a separate LICENSE next to the executable.
+Nightglass uses the following third-party packages. The bundled Node.js runtime has a separate LICENSE next to the executable.
 
 react 19.3.1
 ===============================================================
