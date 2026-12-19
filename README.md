@@ -4,15 +4,13 @@
 
 **Watch Codex and Claude Code work in a city that runs on your computer.**
 
-[![Release 1.1.0](docs/badges/version.svg)](https://github.com/SajidSadaqa/Nightglass/releases/tag/v1.1.0)
-[![Connect Codex](docs/badges/codex.svg)](docs/connections.md#codex)
-[![Connect Claude Code](docs/badges/claude-code.svg)](docs/connections.md#claude-code)
-[![Windows x64 download](docs/badges/windows.svg)](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Windows.zip)
-[![macOS download for Apple silicon and Intel](docs/badges/macos.svg)](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Mac.zip)
-[![Privacy and local data access](docs/badges/local.svg)](docs/SECURITY.md)
-[![All 20 release tests passed](docs/badges/tests.svg)](docs/architecture.md#version-110-checks)
+[![Release 1.1.0](docs/badges/release.svg)](https://github.com/SajidSadaqa/Nightglass/releases/tag/v1.1.0)
+[![All 20 release tests passed](docs/badges/release-tests.svg)](docs/architecture.md#version-110-checks)
+[![Privacy and local data access](docs/badges/local-first.svg)](docs/SECURITY.md)
+[![Connect OpenAI Codex](docs/badges/openai-codex.svg)](docs/connections.md#codex)&nbsp;[![Connect Claude Code](docs/badges/anthropic-claude-code.svg)](docs/connections.md#claude-code)
+[![Windows x64 download](docs/badges/windows-x64.svg)](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Windows.zip)&nbsp;[![macOS download for Apple silicon and Intel](docs/badges/apple-macos.svg)](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Mac.zip)
 
-[**Download for Windows**](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Windows.zip) &nbsp;·&nbsp; [**Download for Mac**](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Mac.zip) &nbsp;·&nbsp; [**Watch the 77-second tour**](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass.mp4)
+[**Windows ZIP**](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Windows.zip) &nbsp;·&nbsp; [**macOS ZIP**](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass-Mac.zip) &nbsp;·&nbsp; [**77s tour**](https://github.com/SajidSadaqa/Nightglass/releases/latest/download/Nightglass.mp4)
 
 </div>
 

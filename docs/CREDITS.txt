@@ -39,3 +39,19 @@ https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 Original art and tooling
 Nightglass crew, office and architectural scenes were built using Sculta and Blender. The detailed spiral arms, star field and orbital effects are procedural. The wide and portrait city backgrounds are original generated artwork. The office, projected objects and monitor mount are rendered from Blender geometry. The train, viaduct and moving Earth are projected in the browser. Fonts, web dependencies and runtime licenses are listed separately.
+
+Documentation icons
+The Nightglass window and skyline are the project mark. The README badges use the following external vectors. The brand marks identify compatible products. Their owners retain their respective trademarks.
+
+Codex and Claude Code. Lobe Icons 1.107.0, color variants.
+https://github.com/lobehub/lobe-icons
+https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/codex-color.svg
+https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/claudecode-color.svg
+
+Windows 11 and Apple. Devicon originals. The Apple silhouette is white on the dark badge.
+https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/windows11/windows11-original.svg
+https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/apple/apple-original.svg
+
+Release, local access and test results. Lucide tag, shield-check and circle-check.
+https://github.com/lucide-icons/lucide/tree/800d7ece06c5849706e449a2de95437cdc769bf8/icons
+The licenses for these sources are included in THIRD-PARTY.txt.
